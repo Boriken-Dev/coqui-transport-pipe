@@ -51,7 +51,7 @@ impl PipeName {
 `name` is one or more of `A-Z a-z 0-9 . _ -` and does not start with a dot. `at` on Windows takes a `NAME`
 that may group with `\`, without `/`, a control character, a `.` or `..` part, or a part ending in a dot or a
 space (which Win32 would drop, giving one pipe two names), and a `HOST` that is `.` or holds only
-`A-Z a-z 0-9 . - : _ [ ] %`; anything else is `Error::InvalidName`. `at` on Unix refuses an empty path, one with no file name, or one too long for `sun_path`, counting
+`A-Z a-z 0-9 . - : _ [ ] %`; anything else is `Error::InvalidName`. `at` on Unix refuses an empty path or one with no file name (`InvalidName`), or one too long for `sun_path` (`Error::PathTooLong { length, limit }`, the bytes of the path that did not fit and the most a socket path holds), counting
 the 11 bytes a bind's private directory adds. On Windows a name is held in ASCII lower case, since the system
 compares them without case: two cases are one equal value.
 
@@ -305,7 +305,7 @@ to `start`: the channel does not expose it.
 
 ## Errors
 
-`Error` (non-exhaustive): `InvalidName`, `Unsupported`, `NoRuntimeDirectory`, `InvalidOptions`, `NameTaken`,
+`Error` (non-exhaustive): `InvalidName`, `PathTooLong { length, limit }`, `Unsupported`, `NoRuntimeDirectory`, `InvalidOptions`, `NameTaken`,
 `NotASocket`, `SharedDirectory`, `ForeignDirectory`, `InvalidDescriptor`, `UnknownGroup`, `GroupDenied`, `NotListening`, `AccessDenied`, `TimedOut`,
 `Io(io::Error)`. `Display` is one lowercase clause and quotes nothing. `From<io::Error>`, and `From<Error> for io::Error`
 with a matching kind.
