@@ -197,7 +197,33 @@ mod unix {
     #[test]
     fn a_path_too_long_for_a_socket_is_refused_when_named() {
         let long = format!("/tmp/{}", "a".repeat(200));
-        assert!(matches!(PipeName::at(&long), Err(Error::InvalidName)));
+        let Err(Error::PathTooLong { length, limit }) = PipeName::at(&long) else {
+            panic!("a path of {} bytes is not refused as too long", long.len());
+        };
+        assert_eq!(length, long.len());
+        assert!(limit < length && limit >= 100, "the limit is {limit}");
+        let message = Error::PathTooLong { length, limit }.to_string();
+        assert!(message.contains(&length.to_string()) && message.contains(&limit.to_string()));
+        assert!(matches!(
+            PipeName::named_in("/tmp", &"a".repeat(200)),
+            Err(Error::PathTooLong { .. })
+        ));
+    }
+
+    #[test]
+    fn a_path_that_fits_alone_but_not_with_the_bind_directory_is_too_long() {
+        let Err(Error::PathTooLong { limit, .. }) =
+            PipeName::at(format!("/tmp/{}", "a".repeat(200)))
+        else {
+            panic!("not refused")
+        };
+        // Exactly `limit` bytes fits `sun_path`; the bind's `.00000000/s` form of it does not.
+        let fits = format!("/{}/x", "b".repeat(limit - 3));
+        assert_eq!(fits.len(), limit);
+        assert!(matches!(
+            PipeName::at(&fits),
+            Err(Error::PathTooLong { length, limit: again }) if again == limit && length == limit + 10
+        ));
     }
 
     #[test]
