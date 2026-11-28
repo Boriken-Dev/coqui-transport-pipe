@@ -30,7 +30,7 @@ channel = []
 coqui-builder = { git = "https://github.com/Boriken-Dev/coqui-builder", rev = "c1875f8276bd6366c38e9133fdb1181a0ffbaaad", features = ["derive"] }
 # ReadTimeout, WriteTimeout and MessageTransport, which make this a transport of the
 # family. The family has no releases for now: its crates depend on each other by git revision.
-coqui-peer = { git = "https://github.com/Boriken-Dev/coqui-peer", rev = "984db3d54b73de10c7892b06fe269a259de2d1c5" }
+coqui-peer = { git = "https://github.com/Boriken-Dev/coqui-peer", rev = "be72492c89a5a657deb8027aee3c6db27ac14b2f" }
 # A non-default setting at bind or connect is logged at debug; the binary chooses the subscriber.
 tracing = { version = "0.1", default-features = false, features = ["std"] }
 # Async streams, behind `tokio`.
@@ -65,8 +65,8 @@ coqui-builder = { git = "https://github.com/Boriken-Dev/coqui-builder", rev = "c
 toml = "1"
 serde_json = "1"
 # The two methods the handshake tests drive.
-coqui-peer-noise = { git = "https://github.com/Boriken-Dev/coqui-peer-noise", rev = "3a5b30689780a6e6291af565ff6abbaae515973c" }
-coqui-peer-tls = { git = "https://github.com/Boriken-Dev/coqui-peer-tls", rev = "7cbd7ee208595c055d74eed79a4dafcd0175883d", features = ["generate", "tokio"] }
+coqui-peer-noise = { git = "https://github.com/Boriken-Dev/coqui-peer-noise", rev = "ed93715e900b68b040db6e8f8dcdf1a60a38b182" }
+coqui-peer-tls = { git = "https://github.com/Boriken-Dev/coqui-peer-tls", rev = "124f700c3d5ce8c335e838aacd2d1d1b42947214", features = ["generate", "tokio"] }
 # Arbitrary frames and chunkings.
 proptest = { version = "1", default-features = false, features = ["std"] }
 # Temporary socket directories.
