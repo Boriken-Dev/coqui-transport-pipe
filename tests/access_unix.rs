@@ -92,7 +92,7 @@ fn nothing_of_the_bind_is_left_but_the_socket_and_its_lock() {
 }
 
 #[test]
-fn a_looser_mode_is_a_choice_and_is_listed_as_weaker() {
+fn a_looser_mode_is_a_choice_and_is_listed_as_non_default() {
     let place = place("mode-loose");
     let listener = Listener::builder()
         .name(&place.name)
@@ -278,7 +278,7 @@ fn a_directory_only_its_owner_writes_is_accepted_whoever_may_read_it() {
 }
 
 #[test]
-fn a_shared_directory_is_a_choice_and_is_listed_as_weaker() {
+fn a_shared_directory_is_a_choice_and_is_listed_as_non_default() {
     let directory = private_directory();
     set_mode(directory.path(), 0o777);
     let name = name_in(directory.path(), "s.sock");

@@ -354,7 +354,7 @@ fn an_identity_outlives_the_peer_that_left() {
 }
 
 #[test]
-fn a_meaningless_setting_is_refused_and_a_weak_one_is_not() {
+fn a_meaningless_setting_is_refused_and_a_non_default_one_is_not() {
     let place = place("options");
     for options in [
         Listener::builder().name(&place.name).max_instances(1),
@@ -389,7 +389,7 @@ fn a_meaningless_setting_is_refused_and_a_weak_one_is_not() {
     let names: Vec<_> = listener
         .non_defaults()
         .iter()
-        .map(|weaker| weaker.setting.as_str())
+        .map(|entry| entry.setting.as_str())
         .collect();
     assert_eq!(names, ["read_timeout", "write_timeout"]);
 }

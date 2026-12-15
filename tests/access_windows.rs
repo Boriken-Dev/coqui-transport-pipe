@@ -293,7 +293,7 @@ fn every_later_instance_keeps_the_descriptor() {
 }
 
 #[test]
-fn a_descriptor_of_ones_own_says_who_else_is_let_in_and_is_listed_as_weaker() {
+fn a_descriptor_of_ones_own_says_who_else_is_let_in_and_is_listed_as_non_default() {
     let place = place("descriptor");
     let sddl = "D:(A;;GA;;;WD)";
     let listener = Listener::builder()
@@ -338,7 +338,7 @@ fn a_name_another_process_holds_is_refused() {
 }
 
 #[test]
-fn turning_the_first_instance_off_joins_a_pipe_and_is_listed_as_weaker() {
+fn turning_the_first_instance_off_joins_a_pipe_and_is_listed_as_non_default() {
     let place = place("join");
     let other = raw_pipe(&place.name, FILE_FLAG_OVERLAPPED).unwrap();
     let listener = Listener::builder()
@@ -403,7 +403,8 @@ fn a_client_through_file_sharing_is_refused_by_default() {
 }
 
 #[test]
-fn a_remote_client_allowed_by_the_builder_connects_says_where_it_is_from_and_is_listed_as_weaker() {
+fn a_remote_client_allowed_by_the_builder_connects_says_where_it_is_from_and_is_listed_as_non_default()
+ {
     let place = place("remote-allowed");
     let listener = Listener::builder()
         .name(&place.name)
@@ -492,7 +493,7 @@ fn a_server_can_identify_a_client_and_cannot_act_as_it() {
 }
 
 #[test]
-fn a_client_can_choose_to_let_a_server_act_as_it_and_lists_it_as_weaker() {
+fn a_client_can_choose_to_let_a_server_act_as_it_and_lists_it_as_non_default() {
     assert_eq!(level_a_server_gets(true), 2, "SecurityImpersonation");
     let place = place("impersonation-listed");
     let options = Stream::builder().name(&place.name).impersonation(true);
