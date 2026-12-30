@@ -30,14 +30,14 @@ channel = []
 coqui-builder = { git = "https://github.com/Boriken-Dev/coqui-builder", rev = "c51fa9448ba0ea33826528b3fdd27d0a22512c63", features = ["derive"] }
 # ReadTimeout, WriteTimeout and MessageTransport, which make this a transport of the
 # family. The family has no releases for now: its crates depend on each other by git revision.
-coqui-peer = { git = "https://github.com/Boriken-Dev/coqui-peer", rev = "5df8fa7f7c91fa7c06480087b1bd39d2d987f5b2" }
+coqui-peer = { git = "https://github.com/Boriken-Dev/coqui-peer", rev = "02f191f389a6f92e4cd000c18f2393216843b556" }
 # A non-default setting at bind or connect is logged at debug; the binary chooses the subscriber.
 tracing = { version = "0.1", default-features = false, features = ["std"] }
 # Async streams, behind `tokio`.
 tokio = { version = "1", default-features = false, features = ["net", "io-util", "time"], optional = true }
 # The connector and listener traits, the codec `Messages` frames with, and `Split`, which `StreamChannel`
 # runs a stream through. The family has no releases for now: a git revision.
-coqui-transport = { git = "https://github.com/Boriken-Dev/coqui-transport", rev = "c8b3829786393f89f34b892d223a394d9af1e7d1", default-features = false }
+coqui-transport = { git = "https://github.com/Boriken-Dev/coqui-transport", rev = "294c3784e8f802c70fc050b250d6da5024b13b16", default-features = false }
 
 [target.'cfg(windows)'.dependencies]
 # Named pipes. Microsoft's bindings, which tokio already uses. `interprocess` was the candidate above
@@ -65,8 +65,8 @@ coqui-builder = { git = "https://github.com/Boriken-Dev/coqui-builder", rev = "c
 toml = "1"
 serde_json = "1"
 # The two methods the handshake tests drive.
-coqui-peer-noise = { git = "https://github.com/Boriken-Dev/coqui-peer-noise", rev = "64b75740ad3f2a138584d0e427b259f9c918e07a" }
-coqui-peer-tls = { git = "https://github.com/Boriken-Dev/coqui-peer-tls", rev = "54284147fd7202742c5091e471a7851e5bf5cb94", features = ["generate", "tokio"] }
+coqui-peer-noise = { git = "https://github.com/Boriken-Dev/coqui-peer-noise", rev = "3d856489fb5e0742ea237bd56348a28073bbfd8d" }
+coqui-peer-tls = { git = "https://github.com/Boriken-Dev/coqui-peer-tls", rev = "f49e881ecbf1845ff141d29b209048bfffd3544f", features = ["generate", "tokio"] }
 # Arbitrary frames and chunkings.
 proptest = { version = "1", default-features = false, features = ["std"] }
 # Temporary socket directories.
